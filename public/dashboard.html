@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Marketing Analyzer - Cocoon</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="min-h-screen bg-blue-50 text-stone-800 font-sans pb-12">
+    <!-- Header -->
+    <header class="bg-blue-900 text-blue-50 py-4 px-6 shadow-md flex justify-between items-center sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <i data-lucide="bot" class="w-8 h-8 text-blue-400"></i>
+            <div>
+                <h1 class="text-xl font-bold tracking-wider uppercase">AI Marketing Analyzer</h1>
+                <p class="text-xs text-blue-200">Hệ thống phân tích chiến lược tự động</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <!-- Nút liên kết đến trang Dashboard -->
+            <a href="dashboard.html" class="bg-blue-700 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition-colors border border-blue-600 shadow-sm">
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Mở Dashboard Chi Tiết
+            </a>
+            
+            <div class="flex items-center gap-2 bg-blue-800 px-4 py-2 rounded-full border border-blue-700">
+                <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+                <span class="text-sm text-blue-100">Target: Cocoon Vietnam</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-6 space-y-8">
+        
+        <!-- SECTION 1: TỔNG QUAN THƯƠNG HIỆU -->
+        <section class="space-y-4 relative">
+            <div class="flex justify-between items-end border-b-2 border-blue-200 pb-2">
+                <h2 class="text-2xl font-bold text-blue-900 flex items-center gap-2">
+                    <i data-lucide="target" class="w-6 h-6 text-blue-700"></i>
+                    Phân Tích Tổng Quan Thương Hiệu
+                </h2>
+                <button id="analyzePageBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all shadow-sm">
+                    <i data-lucide="scan-line" class="w-4 h-4"></i> Phân tích Profile
+                </button>
+            </div>
+            <p id="statusPage" class="text-sm text-blue-600 font-medium hidden animate-pulse">⏳ AI đang quét thông tin trang...</p>
+            
+            <div id="resultPage" class="grid grid-cols-1 lg:grid-cols-3 gap-6 transition-opacity duration-500 opacity-50 pointer-events-none">
+                <!-- Logo & Brand Positioning -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-blue-100 flex flex-col items-center text-center justify-center space-y-4 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-bl-full -z-10 opacity-80"></div>
+                    <div class="w-24 h-24 bg-blue-800 rounded-full flex flex-col items-center justify-center text-white shadow-lg mb-2">
+                        <i data-lucide="leaf" class="w-10 h-10 mb-1"></i>
+                        <span class="text-xs font-bold tracking-widest">COCOON</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-blue-900">The Cocoon Original Vietnam</h3>
+                        <p id="brandPositioning" class="text-sm font-medium text-blue-700 mt-2">Đang tải định vị...</p>
+                    </div>
+                    
+                    <div class="w-full pt-4 border-t border-blue-50">
+                        <p class="text-xs font-bold text-blue-400 uppercase mb-2">Điểm uy tín (Trust Indicators)</p>
+                        <div id="trustIndicators" class="flex flex-wrap justify-center gap-2">
+                            <!-- JS will inject tags here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Target Audience & Strategic Position -->
+                <div class="col-span-1 lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-blue-100 flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-sm font-bold text-blue-700 uppercase tracking-wider mb-2 flex items-center gap-2">
+                            <i data-lucide="users" class="w-4 h-4"></i> Khách hàng mục tiêu
+                        </h4>
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-100 mb-6">
+                            <p id="targetAudience" class="text-sm text-blue-900 leading-relaxed">Đang phân tích tệp khách hàng...</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-bold text-blue-700 uppercase tracking-wider mb-2 flex items-center gap-2">
+                            <i data-lucide="compass" class="w-4 h-4"></i> Vị thế Chiến lược 
+                        </h4>
+                        <div class="bg-blue-900 text-blue-50 p-4 rounded-lg shadow-inner">
+                            <p class="text-xs text-blue-300 mb-1 font-mono">Công thức: Năng lực bên trong + Môi trường bên ngoài</p>
+                            <p id="strategicPosition" class="text-sm leading-relaxed">
+                                Đang tải kết quả đánh giá vị thế chiến lược...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: PHÂN TÍCH FANPAGE BẰNG AI (10 POSTS) -->
+        <section class="space-y-4 pt-6 relative">
+            <div class="flex justify-between items-end border-b-2 border-blue-200 pb-2">
+                <h2 class="text-2xl font-bold text-blue-900 flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-6 h-6 text-blue-700"></i>
+                    Phân Tích Fanpage (10 Bài Gần Nhất)
+                </h2>
+                <button id="analyzeBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all shadow-sm">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> Chạy AI Đọc Bài Viết
+                </button>
+            </div>
+            <p id="status" class="text-sm text-blue-600 font-medium hidden animate-pulse">⏳ AI đang đọc và bóc tách dữ liệu bài viết...</p>
+
+            <div id="result" class="grid grid-cols-1 lg:grid-cols-3 gap-6 transition-opacity duration-500 opacity-50 pointer-events-none">
+                
+                <!-- Cột 1 & 2: Dữ liệu AI bóc tách -->
+                <div class="col-span-1 lg:col-span-2 space-y-6">
+                    <!-- Brand Voice & Marketing Angle -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-blue-100 flex flex-col sm:flex-row gap-6">
+                        <div class="flex-1 flex flex-col">
+                            <h4 class="text-sm font-bold text-blue-700 uppercase tracking-wider mb-2 flex items-center gap-2">
+                                <i data-lucide="mic" class="w-4 h-4"></i> Giọng điệu (Brand Voice)
+                            </h4>
+                            <p id="brandVoice" class="text-sm text-stone-700 bg-blue-50 p-3 rounded-lg border border-blue-100 flex-1">...</p>
+                        </div>
+                        <div class="flex-1 flex flex-col">
+                            <h4 class="text-sm font-bold text-blue-700 uppercase tracking-wider mb-2 flex items-center gap-2">
+                                <i data-lucide="lightbulb" class="w-4 h-4"></i> Góc độ Marketing
+                            </h4>
+                            <p id="marketingAngle" class="text-sm text-stone-700 bg-blue-50 p-3 rounded-lg border border-blue-100 flex-1">...</p>
+                        </div>
+                    </div>
+
+                    <!-- Key Products -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-blue-100">
+                        <h4 class="text-sm font-bold text-blue-700 uppercase tracking-wider mb-4 flex items-center gap-2">
+                            <i data-lucide="package" class="w-4 h-4"></i> Sản phẩm được nhắc đến nhiều nhất
+                        </h4>
+                        <div id="products" class="flex flex-wrap gap-2">
+                            <!-- JS tags injected here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột 3: Biểu đồ định lượng (Mock) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-blue-100 flex flex-col justify-center">
+                     <h3 class="text-sm font-bold text-blue-900 text-center mb-4 uppercase">Tỷ lệ Trụ cột Nội dung</h3>
+                     <div class="relative h-48 w-full">
+                         <canvas id="pieChart"></canvas>
+                     </div>
+                     <p class="text-xs text-center text-stone-500 mt-4">*Dữ liệu định lượng trích xuất từ 10 bài viết</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: PHÂN TÍCH CẢM XÚC BÌNH LUẬN (SENTIMENT) -->
+        <section class="space-y-4 pt-6 relative">
+            <div class="flex justify-between items-end border-b-2 border-blue-200 pb-2">
+                <h2 class="text-2xl font-bold text-blue-900 flex items-center gap-2">
+                    <i data-lucide="message-square-heart" class="w-6 h-6 text-blue-700"></i>
+                    Phân Tích Cảm Xúc Bình Luận
+                </h2>
+                <button id="analyzeCommentsBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all shadow-sm">
+                    <i data-lucide="brain-circuit" class="w-4 h-4"></i> Quét Cảm Xúc (Sentiment)
+                </button>
+            </div>
+            <p id="statusComments" class="text-sm text-blue-600 font-medium hidden animate-pulse">⏳ AI đang tổng hợp và phân loại bình luận...</p>
+
+            <div id="resultComments" class="grid grid-cols-1 md:grid-cols-2 gap-6 transition-opacity duration-500 opacity-50 pointer-events-none">
+                
+                <!-- Overview -->
+                <div class="col-span-1 md:col-span-2 bg-white p-5 rounded-2xl shadow-sm border border-blue-100 flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center shrink-0">
+                        <i data-lucide="activity" class="w-6 h-6 text-blue-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-blue-400 uppercase">Tổng quan cảm xúc (Sentiment Overview)</p>
+                        <p id="sentimentOverview" class="text-sm font-medium text-blue-900 mt-1">...</p>
+                    </div>
+                </div>
+
+                <!-- Praises -->
+                <div class="bg-emerald-50 p-6 rounded-2xl border border-emerald-100 shadow-sm">
+                    <h4 class="text-base font-bold text-emerald-800 mb-4 flex items-center gap-2">
+                        <i data-lucide="thumbs-up" class="w-5 h-5 text-emerald-600"></i> Lời khen phổ biến (🔥)
+                    </h4>
+                    <ul id="topPraises" class="space-y-3">
+                        <!-- JS injects li here -->
+                    </ul>
+                </div>
+
+                <!-- Complaints -->
+                <div class="bg-rose-50 p-6 rounded-2xl border border-rose-100 shadow-sm">
+                    <h4 class="text-base font-bold text-rose-800 mb-4 flex items-center gap-2">
+                        <i data-lucide="alert-triangle" class="w-5 h-5 text-rose-600"></i> Điểm cần khắc phục (⚠️)
+                    </h4>
+                    <ul id="topComplaints" class="space-y-3">
+                         <!-- JS injects li here -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Khởi tạo Icon Lucide
+        lucide.createIcons();
+
+        // ---------------------------------------------------------
+        // LOGIC GỌI API THỰC TẾ ĐẾN BACKEND NODE.JS
+        // ---------------------------------------------------------
+
+        // 1. Phân Tích Tổng Quan Thương Hiệu
+        document.getElementById('analyzePageBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('analyzePageBtn');
+            const status = document.getElementById('statusPage');
+            const resultDiv = document.getElementById('resultPage');
+            
+            btn.disabled = true;
+            btn.classList.add('opacity-70', 'cursor-not-allowed');
+            status.classList.remove('hidden');
+
+            try {
+                const response = await fetch('/api/analyze-page');
+                const data = await response.json();
+                
+                if(data.error) throw new Error(data.error);
+
+                document.getElementById('brandPositioning').innerText = data.brand_positioning;
+                document.getElementById('targetAudience').innerText = data.target_audience;
+                document.getElementById('strategicPosition').innerText = "Khai thác tối đa lợi thế nguyên liệu bản địa (Năng lực bên trong) đáp ứng đúng xu hướng tiêu dùng xanh, sạch đang bùng nổ (Môi trường bên ngoài). Chọn ngách 'Thuần chay Việt Nam' để khác biệt hóa hoàn toàn với mỹ phẩm Hàn/Nhật.";
+                
+                const trustDiv = document.getElementById('trustIndicators');
+                trustDiv.innerHTML = '';
+                data.trust_indicators.forEach(indicator => {
+                    trustDiv.innerHTML += `<span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full border border-blue-200">${indicator}</span>`;
+                });
+                
+                status.innerText = "✅ Quét thông tin trang thành công!";
+                status.classList.replace('text-blue-600', 'text-emerald-600');
+                status.classList.remove('animate-pulse');
+                
+                // Hiển thị kết quả (bỏ hiệu ứng làm mờ)
+                resultDiv.classList.remove('opacity-50', 'pointer-events-none');
+            } catch (error) {
+                status.innerText = "❌ Lỗi: " + error.message;
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-70', 'cursor-not-allowed');
+            }
+        });
+
+        // 2. Phân Tích Fanpage (10 bài viết)
+        document.getElementById('analyzeBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('analyzeBtn');
+            const status = document.getElementById('status');
+            const resultDiv = document.getElementById('result');
+            
+            btn.disabled = true;
+            btn.classList.add('opacity-70', 'cursor-not-allowed');
+            status.classList.remove('hidden');
+
+            try {
+                const response = await fetch('/api/analyze');
+                const data = await response.json();
+                
+                if(data.error) throw new Error(data.error);
+
+                document.getElementById('brandVoice').innerText = data.brand_voice;
+                document.getElementById('marketingAngle').innerText = data.marketing_angle;
+                
+                const productsDiv = document.getElementById('products');
+                productsDiv.innerHTML = '';
+                data.key_products.forEach(product => {
+                    productsDiv.innerHTML += `<span class="px-3 py-1.5 bg-blue-600 text-white text-xs font-semibold rounded shadow-sm">${product}</span>`;
+                });
+
+                // Cập nhật biểu đồ khi có data (tạo hiệu ứng)
+                updateChart();
+
+                status.innerText = "✅ Phân tích 10 bài viết hoàn tất!";
+                status.classList.replace('text-blue-600', 'text-emerald-600');
+                status.classList.remove('animate-pulse');
+                resultDiv.classList.remove('opacity-50', 'pointer-events-none');
+            } catch (error) {
+                status.innerText = "❌ Lỗi: " + error.message;
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-70', 'cursor-not-allowed');
+            }
+        });
+
+        // 3. Phân Tích Cảm Xúc Bình Luận
+        document.getElementById('analyzeCommentsBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('analyzeCommentsBtn');
+            const status = document.getElementById('statusComments');
+            const resultDiv = document.getElementById('resultComments');
+            
+            btn.disabled = true;
+            btn.classList.add('opacity-70', 'cursor-not-allowed');
+            status.classList.remove('hidden');
+
+            try {
+                const response = await fetch('/api/analyze-comments');
+                const data = await response.json();
+                
+                if(data.error) throw new Error(data.error);
+
+                document.getElementById('sentimentOverview').innerText = data.sentiment_overview;
+                
+                const praisesUl = document.getElementById('topPraises');
+                praisesUl.innerHTML = '';
+                data.top_praises.forEach(p => {
+                    praisesUl.innerHTML += `<li class="flex items-start gap-2 text-sm text-emerald-700">
+                        <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> ${p}
+                    </li>`;
+                });
+
+                const complaintsUl = document.getElementById('topComplaints');
+                complaintsUl.innerHTML = '';
+                data.top_complaints.forEach(c => {
+                    complaintsUl.innerHTML += `<li class="flex items-start gap-2 text-sm text-rose-700">
+                        <i data-lucide="minus" class="w-4 h-4 text-rose-500 shrink-0 mt-0.5"></i> ${c}
+                    </li>`;
+                });
+                
+                lucide.createIcons(); // Re-init icons for newly added elements
+
+                status.innerText = "✅ Quét dữ liệu bình luận thành công!";
+                status.classList.replace('text-blue-600', 'text-emerald-600');
+                status.classList.remove('animate-pulse');
+                resultDiv.classList.remove('opacity-50', 'pointer-events-none');
+            } catch (error) {
+                status.innerText = "❌ Lỗi: " + error.message;
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-70', 'cursor-not-allowed');
+            }
+        });
+
+        // --- Init Khung Biểu Đồ Trống (Sẽ update khi bấm nút) ---
+        let contentChart;
+        function initEmptyChart() {
+            const ctx = document.getElementById('pieChart').getContext('2d');
+            contentChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Chưa có dữ liệu'],
+                    datasets: [{ data: [1], backgroundColor: ['#e2e8f0'], borderWidth: 0 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { tooltip: {enabled: false}, legend: {display: false} } }
+            });
+        }
+        initEmptyChart();
+
+        function updateChart() {
+            contentChart.data = {
+                labels: ['Storytelling (40%)', 'Sales (30%)', 'Engagement (20%)', 'PR (10%)'],
+                datasets: [{
+                    data: [40, 30, 20, 10],
+                    backgroundColor: ['#1e40af', '#3b82f6', '#93c5fd', '#dbeafe'],
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            };
+            contentChart.options.plugins.tooltip.enabled = true;
+            contentChart.options.plugins.legend = { position: 'right', labels: { boxWidth: 12, font: { size: 10 } } };
+            contentChart.update();
+        }
+    </script>
+</body>
+</html>

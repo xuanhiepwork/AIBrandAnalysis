@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Marketing Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 40px; background: #f4f7f6; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 600px; margin: auto; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        button:disabled { background: #ccc; }
+        .result-box { margin-top: 20px; padding: 15px; background: #e9ecef; border-radius: 5px; white-space: pre-wrap; font-family: monospace; }
+        .tag { display: inline-block; background: #28a745; color: white; padding: 5px 10px; border-radius: 15px; margin: 5px; font-size: 14px;}
+    </style>
+</head>
+
+        <div class="flex items-center gap-4">
+            <!-- Nút liên kết đến trang Dashboard -->
+            <a href="dashboard.html" class="bg-blue-700 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition-colors border border-blue-600 shadow-sm">
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Mở Dashboard Chi Tiết
+            </a>
+            
+            <div class="flex items-center gap-2 bg-blue-800 px-4 py-2 rounded-full border border-blue-700">
+                <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+                <span class="text-sm text-blue-100">Target: Cocoon Vietnam</span>
+            </div>
+        </div>
+<body>
+
+    <div class="card">
+        <h2>Phân Tích Tổng Quan Thương Hiệu</h2>
+        <button id="analyzePageBtn" class="tertiary">Phân tích Profile</button>
+        <p id="statusPage"></p>
+        
+        <div id="resultPage" style="display: none;">
+            <p><strong>Định vị thương hiệu:</strong> <span id="brandPositioning"></span></p>
+            <p><strong>Khách hàng mục tiêu:</strong> <span id="targetAudience"></span></p>
+            <p><strong>Điểm uy tín (Trust Indicators):</strong></p>
+            <div id="trustIndicators"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Phân Tích Fanpage Bằng AI</h2>
+        <button id="analyzeBtn">Bắt đầu phân tích</button>
+        <p id="status"></p>
+        
+        <div id="result" style="display: none;">
+            <h3>Kết quả:</h3>
+            <p><strong>Giọng điệu (Brand Voice):</strong> <span id="brandVoice"></span></p>
+            <p><strong>Góc độ Marketing:</strong> <span id="marketingAngle"></span></p>
+            <p><strong>Sản phẩm nhắc đến:</strong></p>
+            <div id="products"></div>
+            
+            <h4>Dữ liệu JSON thô:</h4>
+            <div class="result-box" id="jsonRaw"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Phân Tích Cảm Xúc Bình Luận</h2>
+        <button id="analyzeCommentsBtn" class="secondary">Bắt đầu phân tích Bình Luận</button>
+        <p id="statusComments"></p>
+        
+        <div id="resultComments" style="display: none;">
+            <p><strong>Tổng quan cảm xúc:</strong> <span id="sentimentOverview"></span></p>
+            
+            <p><strong>🔥 Lời khen phổ biến:</strong></p>
+            <ul id="topPraises"></ul>
+
+            <p><strong>⚠️ Điểm cần khắc phục:</strong></p>
+            <ul id="topComplaints"></ul>
+        </div>
+    </div>
+
+    <script>
+        // LOGIC Phân Tích Tổng Quan Thương Hiệu
+        document.getElementById('analyzePageBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('analyzePageBtn');
+            const status = document.getElementById('statusPage');
+            const resultDiv = document.getElementById('resultPage');
+            
+            btn.disabled = true;
+            status.innerText = "⏳ AI đang quét thông tin trang...";
+            resultDiv.style.display = "none";
+
+            try {
+                const response = await fetch('/api/analyze-page');
+                const data = await response.json();
+                if(data.error) throw new Error(data.error);
+
+                document.getElementById('brandPositioning').innerText = data.brand_positioning;
+                document.getElementById('targetAudience').innerText = data.target_audience;
+                
+                const trustDiv = document.getElementById('trustIndicators');
+                trustDiv.innerHTML = '';
+                data.trust_indicators.forEach(indicator => {
+                    trustDiv.innerHTML += `<span class="tag trust">${indicator}</span>`;
+                });
+                
+                status.innerText = "✅ Hoàn tất!";
+                resultDiv.style.display = "block";
+            } catch (error) {
+                status.innerText = "❌ Lỗi: " + error.message;
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        // Logic Phân Tích Fanpage Bằng AI
+        document.getElementById('analyzeBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('analyzeBtn');
+            const status = document.getElementById('status');
+            const resultDiv = document.getElementById('result');
+            
+            btn.disabled = true;
+            status.innerText = "⏳ AI đang đọc bài viết và phân tích. Vui lòng đợi...";
+            resultDiv.style.display = "none";
+
+            try {
+                // Gọi xuống Backend Node.js
+                const response = await fetch('/api/analyze');
+                const data = await response.json();
+
+                if(data.error) throw new Error(data.error);
+
+                // Hiển thị dữ liệu lên giao diện
+                document.getElementById('brandVoice').innerText = data.brand_voice;
+                document.getElementById('marketingAngle').innerText = data.marketing_angle;
+                
+                // Hiển thị danh sách sản phẩm dạng thẻ (tags)
+                const productsDiv = document.getElementById('products');
+                productsDiv.innerHTML = '';
+                data.key_products.forEach(product => {
+                    productsDiv.innerHTML += `<span class="tag">${product}</span>`;
+                });
+
+                // Hiển thị JSON thô để bạn dễ debug
+                document.getElementById('jsonRaw').innerText = JSON.stringify(data, null, 2);
+                
+                status.innerText = "✅ Phân tích thành công!";
+                resultDiv.style.display = "block";
+
+            } catch (error) {
+                status.innerText = "❌ Lỗi: " + error.message;
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        // Logic Phân Tích Cảm Xúc Bình Luận
+        document.getElementById('analyzeCommentsBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('analyzeCommentsBtn');
+            const status = document.getElementById('statusComments');
+            const resultDiv = document.getElementById('resultComments');
+            
+            btn.disabled = true;
+            status.innerText = "⏳ AI đang đọc bình luận...";
+            resultDiv.style.display = "none";
+
+            try {
+                const response = await fetch('/api/analyze-comments');
+                const data = await response.json();
+                if(data.error) throw new Error(data.error);
+
+                document.getElementById('sentimentOverview').innerText = data.sentiment_overview;
+                
+                const praisesUl = document.getElementById('topPraises');
+                praisesUl.innerHTML = '';
+                data.top_praises.forEach(p => praisesUl.innerHTML += `<li>${p}</li>`);
+
+                const complaintsUl = document.getElementById('topComplaints');
+                complaintsUl.innerHTML = '';
+                data.top_complaints.forEach(c => complaintsUl.innerHTML += `<li style="color: red;">${c}</li>`);
+                
+                status.innerText = "✅ Hoàn tất!";
+                resultDiv.style.display = "block";
+            } catch (error) {
+                status.innerText = "❌ Lỗi: " + error.message;
+            } finally {
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
