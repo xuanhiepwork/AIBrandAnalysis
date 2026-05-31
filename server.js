@@ -10,6 +10,9 @@ const { analyzePage } = require('./pagesAnalysis');
 const app = express();
 const port = process.env.PORT || 3000;
 
+const cors = require('cors');
+app.use(cors()); // Cho phép mọi nguồn (Vercel) truy cập vào API này
+
 // Khởi tạo Gemini AI
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 const getAiModel = () => {
